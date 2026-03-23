@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para você ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffccd5, #ffe4ec);
+    font-family: 'Dancing Script', cursive;
+    overflow-x: hidden;
+}
+
+/* Tela inicial */
+.start {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ffccd5, #ffe4ec);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 10;
+}
+
+button {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Carta */
+.container {
+    display: none;
+    padding: 40px 15px;
+}
+
+.card {
+    position: relative;
+    background: #fff0f5;
+    padding: 35px;
+    border-radius: 20px;
+    max-width: 600px;
+    margin: auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+h1 {
+    text-align: center;
+    color: #ff4d6d;
+    font-size: 42px;
+}
+
+#text {
+    font-size: 22px;
+    line-height: 1.8;
+    color: #333;
+    white-space: pre-line;
+}
+
+.signature {
+    margin-top: 25px;
+    text-align: right;
+    font-size: 18px;
+}
+
+/* FINAL */
+.final {
+    text-align: center;
+    font-size: 30px;
+    color: #ff4d6d;
+    margin-top: 40px;
+    opacity: 0;
+    transition: 2s;
+}
+
+/* CORAÇÕES */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    color: rgba(255, 77, 109, 0.5);
+    animation: subir 6s linear forwards;
+    z-index: 0;
+}
+
+@keyframes subir {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<div class="start" id="start">
+    <h1>Tenho algo pra você...</h1>
+    <button onclick="start()">Clique aqui ❤️</button>
+</div>
+
+<div class="container" id="container">
+    <div class="card">
+        <h1>Para você ❤️</h1>
+        <p id="text"></p>
+        <p class="signature">— de seu amor, Zidane</p>
+        <div class="final" id="final">eu te amo, Pyetra 🩷</div>
+    </div>
+</div>
+
+<script>
+
+const text = `Eu nunca fui de ter um lugar certo.
+Sempre me senti meio perdido,
+como se estivesse só passando pelos dias,
+sem ter pra onde ir de verdade.
+
+Era estranho…
+porque tudo parecia incompleto,
+como se faltasse alguma coisa
+que eu nem sabia explicar.
+
+Até você.
+
+Porque foi sem perceber, sem aviso,
+que você foi se tornando esse lugar pra mim.
+
+Um lugar calmo, seguro…
+onde eu posso ser eu, sem medo, sem dúvida.
+
+E é engraçado pensar nisso,
+porque antes eu achava que lar era um lugar,
+uma casa, um endereço…
+
+mas hoje eu entendo que não.
+
+Lar, pra mim, é você.
+
+É no seu abraço que eu encontro paz,
+é na sua voz que tudo desacelera,
+é no seu jeito que eu me sinto bem de verdade.
+
+E se antes eu não tinha pra onde voltar,
+hoje eu tenho.
+
+Porque, independente do que aconteça,
+é em você que eu me encontro.
+
+E talvez eu ainda seja meio perdido,
+talvez eu ainda esteja tentando entender muita coisa…
+
+mas de uma coisa eu tenho certeza:
+
+meu porto seguro tem nome.
+
+Pyetra.`;
+
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("text").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 25);
+    } else {
+        document.getElementById("final").style.opacity = 1;
+    }
+}
+
+function start() {
+    document.getElementById("start").style.display = "none";
+    document.getElementById("container").style.display = "block";
+    document.getElementById("music").play();
+    typeWriter();
+}
+
+/* CORAÇÕES */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 10 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 400);
+
+</script>
+
+</body>
+</html>
